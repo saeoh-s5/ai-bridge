@@ -407,7 +407,12 @@ assert.deepEqual(gen.inputSchema.properties.effort.enum, ["low", "medium", "high
 assert.equal(gen.inputSchema.properties.account.type, "string");
 assert.deepEqual(gen.inputSchema.properties.engines.items.enum, ["gpt", "gemini"]);
 assert.equal(gen.inputSchema.properties.icon_sizes.type, "array");
-ok("서버 연결·도구 8개·엔진 선택·작업 번호 입력");
+// 프롬프트 안내: Claude가 제 해석을 덧붙이지 않고 사용자의 말을 원문에 가깝게 넘기게 한다
+assert.match(gen.description, /사용자가 한 말을 될 수 있는 대로 원문 그대로 넣는다/);
+assert.match(gen.description, /사용자가 말하지 않은 장면·스타일·구도·색·분위기·화질 표현을 보태지 않는다/);
+assert.doesNotMatch(gen.description, /프롬프트 안에 모두 적을 것/, "장면·스타일을 채워 넣으라던 옛 안내가 남아 있으면 안 됨");
+assert.match(gen.inputSchema.properties.prompt.description, /원문에 가깝게/);
+ok("서버 연결·도구 8개·엔진 선택·작업 번호 입력·프롬프트는 원문에 가깝게");
 
 const call = async (name, args = {}) => (await client.callTool({ name, arguments: args })).content.map((c) => c.text ?? "").join("\n");
 assert.match(await call("list_reference_images"), /ref\.png/);

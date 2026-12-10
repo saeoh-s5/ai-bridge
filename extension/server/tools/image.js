@@ -19,7 +19,12 @@ const DESCRIPTION = `이미지를 생성해 PC에 저장하고 대화용 미리�
 - ${WAIT_NOTE}
 - 결과를 사용자에게 처음 알릴 때는 엔진에 넣은 프롬프트 전문과 엔진마다 쓴 토큰을 함께 적는다 (결과의 '프롬프트'·'토큰:' 줄 그대로).
 - 받은 그림은 도구 결과 안에만 보여 모바일 앱에서는 안 보인다 → 파일 첨부 도구(SendUserFile, present_files 등)가 있으면 저장된 파일을 답장에 첨부해 보여 준다.
-- prompt는 고치지 않고 그대로 엔진에 넘어간다. 장면·스타일·화면비(예: 16:9, 1:1, 세로 9:16)·글자 내용을 프롬프트 안에 모두 적을 것.
+- prompt에는 사용자가 한 말을 될 수 있는 대로 원문 그대로 넣는다. 고치지 않고 그대로 엔진에 넘어간다.
+  · 사용자가 말하지 않은 장면·스타일·구도·색·분위기·화질 표현을 보태지 않는다. 요약·번역·문장 다듬기도 하지 않는다.
+  · 빼는 것은 다른 칸으로 넘기는 말뿐이다 (엔진·계정·모델·파일 이름·저장 위치).
+  · 사용자가 말한 화면비(예: 16:9, 1:1, 세로 9:16)·글자 내용은 따로 넘기는 칸이 없으니 프롬프트에 빠짐없이 들어가야 한다. 말하지 않았으면 넣지 않는다.
+  · 엔진은 대화를 보지 못한다. "아까 그거 파란색으로"처럼 앞 내용을 가리키면, 가리키는 프롬프트나 사용자의 설명을 그대로 옮겨 오고 바뀐 부분만 반영한다.
+  · 사용자가 "프롬프트 다듬어 줘", "알아서 자세하게", "영어로 바꿔서"처럼 원할 때만 고쳐 쓴다.
 - 기본은 한 번만 그리고 다시 고쳐 그리지 않는다. 사용자가 "마음에 들 때까지 다듬어 줘"처럼 원할 때만 allow_redraw: true.
 - 결과는 ${path.join(config.imagesDir, "<GPT|Gemini>")} 폴더에 원본과 같은 이름의 .md 기록(프롬프트·시각·토큰)으로 남는다. 같은 이름이 있으면 _v02, _v03….
 - 아이콘·로고 작업이면 icon_sizes: [64, 32, 16]으로 작은 사본을 함께 저장·표시해 작은 크기에서 읽히는지 확인할 수 있다.
@@ -39,7 +44,7 @@ export function registerImageTools(server) {
       title: "이미지 생성 (GPT·Gemini)",
       description: DESCRIPTION,
       inputSchema: {
-        prompt: z.string().min(1).describe("이미지 생성 프롬프트. 그대로 엔진에 전달된다."),
+        prompt: z.string().min(1).describe("이미지 생성 프롬프트. 사용자의 요청을 원문에 가깝게 넣는다(사용자가 원할 때만 다듬는다). 그대로 엔진에 전달된다."),
         engine: z.enum(ENGINE_IDS).optional().describe(`gpt 또는 gemini. 생략하면 ${config.defaultEngine}`),
         engines: z.array(z.enum(ENGINE_IDS)).min(1).optional().describe('여러 엔진으로 동시에: ["gpt","gemini"]. 주면 engine 대신 쓴다'),
         filename: z.string().optional().describe("저장 파일 이름(확장자 없이). 생략하면 gpt_/gemini_YYYYMMDD_HHMMSS"),

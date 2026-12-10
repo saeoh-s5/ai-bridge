@@ -3,7 +3,7 @@
   "manifest_version": "0.3",
   "name": "ai-bridge",
   "display_name": "AI 브리지 (GPT·Gemini)",
-  "version": "2.4.5",
+  "version": "2.4.6",
   "description": "ChatGPT·Google 구독 로그인으로 GPT·Gemini 이미지를 만들고, 같은 질문을 여러 AI에게 물어 비교합니다. API 키가 필요 없습니다.",
   "long_description": "PC의 Codex CLI(ChatGPT 로그인)와 Antigravity CLI(Google 로그인)를 Claude에서 씁니다.\n\n- 이미지 생성: \"GPT로 그려 줘\"(ChatGPT 유료 구독) / \"제미나이로 그려 줘\"(Google 계정, 무료도 가능)\n- 다른 AI에게 묻기: 같은 질문을 GPT·Gemini에 보내고 Claude가 비교 보고서를 씁니다.\n- 결과는 문서\\AI 브리지 폴더(이미지\\GPT, 이미지\\Gemini, 참고이미지, 질문답변)에 남습니다.\n- 처음 쓸 때 대화에서 \"AI 브리지 상태 확인해 줘\"라고 하면 엔진 설치와 브라우저 로그인을 안내합니다. Node.js는 필요 없습니다.\n- 새 버전은 GitHub 릴리스(https://github.com/saeoh-s5/ai-bridge/releases)에서 자동으로 받아 적용합니다.",
   "author": {

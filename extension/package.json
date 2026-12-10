@@ -1,6 +1,6 @@
 {
   "name": "ai-bridge",
-  "version": "2.4.5",
+  "version": "2.4.6",
   "description": "ChatGPT·Google 구독 로그인으로 GPT·Gemini 이미지 생성과 여러 AI 질문을 하는 Claude 데스크톱 확장 프로그램",
   "type": "module",
   "main": "launcher/index.js",
